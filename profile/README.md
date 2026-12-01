@@ -1,0 +1,38 @@
+# NEXA — CODE BEYOND
+
+NEXA is a small, fast native language with a declarative UI. No type annotations, no semicolons, no interpreter: the compiler emits native machine code for x86-64 Linux, ARM Linux, Windows x86-64, and Intel Mac. It is fast to build (a hello-world program compiles in about 30 ms) and fast to run — `fib(30)` takes 15 ms, 11× faster than Python on the same machine (measured; see [nexa-demo](https://github.com/NEXA-New-Language/nexa-demo)).
+
+## Ecosystem
+
+| Project | What it is |
+| ------- | ---------- |
+| [nexa](https://github.com/NEXA-New-Language/nexa) | The compiler — v1.1.0, four native targets |
+| [NEXA Studio](https://github.com/NEXA-New-Language/NEXA-Studio) | The IDE — editor, check, run, terminal, Ollama copilot |
+| [Ncode](https://github.com/NEXA-New-Language/Ncode) | AI translator between NEXA and other languages (local Ollama, code never leaves your machine) |
+| [nexa-demo](https://github.com/NEXA-New-Language/nexa-demo) | Seven programs that prove what NEXA can do, with measured benchmarks |
+| [NEXA-org](https://github.com/NEXA-New-Language/NEXA-org) | Documentation — language spec, targets, benchmarks, UI |
+| [NEXA-Grammar.doc](https://github.com/NEXA-New-Language/NEXA-Grammar.doc) | The grammar, taught step by step |
+| [Website](https://nexa-new-language.github.io/NEXA-New-Language/) | The official site |
+
+## Downloads
+
+One release holds the whole ecosystem: **[NEXA Ecosystem releases](https://github.com/NEXA-New-Language/.github/releases)** — the nexa compiler for all four targets, plus NEXA Studio and Ncode for Linux. Built by GitHub Actions ([ecosystem-release.yml](.github/workflows/ecosystem-release.yml)).
+
+Per-project releases: [nexa](https://github.com/NEXA-New-Language/nexa/releases) · [NEXA Studio](https://github.com/NEXA-New-Language/NEXA-Studio/releases) · [Ncode](https://github.com/NEXA-New-Language/Ncode/releases)
+
+## Quick start
+
+Download the compiler for your platform from the [ecosystem release](https://github.com/NEXA-New-Language/.github/releases) (or the [nexa release](https://github.com/NEXA-New-Language/nexa/releases/tag/v1.1.0)), then:
+
+```sh
+nexa new hello
+cd hello
+nexa run
+```
+
+```nexa
+let name = "NEXA"
+print("Hello " + name)
+```
+
+New to the language? Start with the [documentation](https://github.com/NEXA-New-Language/NEXA-org) and the [grammar](https://github.com/NEXA-New-Language/NEXA-Grammar.doc). Want proof first? Run the [demos](https://github.com/NEXA-New-Language/nexa-demo).
