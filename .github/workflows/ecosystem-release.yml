@@ -21,6 +21,15 @@
 # marked `warn` rather than `error`, so a bundler hiccup degrades the
 # release instead of failing it; the release job only attaches files that
 # exist.
+#
+# Artifact layout note: upload-artifact keeps the directory structure
+# relative to the longest common parent of the listed paths, so the
+# combined .deb/.rpm artifact downloads into dist/deb/ and dist/rpm/
+# (not dist/ itself) — the rename globs in the release job must point
+# there. Single-path artifacts (AppImage, nexa assets) land at dist/
+# directly. The nexa copy glob must be version-pinned
+# (dist/nexa-<version>-*), or it also catches the Studio AppImage
+# (dist/nexa-studio_*.AppImage) and publishes it twice.
 name: Ecosystem Release
 
 on:
@@ -184,7 +193,7 @@ jobs:
           mkdir -p release-files
           # nexa compiler assets (already named nexa-<version>-<os>.*,
           # each with its own .sha256 from the nexa release).
-          cp dist/nexa-* release-files/
+          cp dist/nexa-${VERSION}-* release-files/
           # Ncode / NEXA Studio Linux bundles, renamed to carry the
           # ecosystem version so the files are self-describing.
           rename_bundle() {
@@ -193,11 +202,11 @@ jobs:
               cp "$f" "release-files/$2-${VERSION}-x86_64-linux.$3"
             done
           }
-          rename_bundle "dist/ncode_*.deb" ncode deb
-          rename_bundle "dist/ncode-*.rpm" ncode rpm
+          rename_bundle "dist/deb/ncode_*.deb" ncode deb
+          rename_bundle "dist/rpm/ncode-*.rpm" ncode rpm
           rename_bundle "dist/ncode_*.AppImage" ncode AppImage
-          rename_bundle "dist/nexa-studio_*.deb" nexa-studio deb
-          rename_bundle "dist/nexa-studio-*.rpm" nexa-studio rpm
+          rename_bundle "dist/deb/nexa-studio_*.deb" nexa-studio deb
+          rename_bundle "dist/rpm/nexa-studio-*.rpm" nexa-studio rpm
           rename_bundle "dist/nexa-studio_*.AppImage" nexa-studio AppImage
           # SHA-256 checksums for the Tauri bundles.
           (cd release-files && for f in ncode-*.deb ncode-*.rpm ncode-*.AppImage nexa-studio-*.deb nexa-studio-*.rpm nexa-studio-*.AppImage; do
