@@ -3,7 +3,7 @@
 This repository is the home of the NEXA organization on GitHub.
 
 - `profile/README.md` — the organization profile README, shown on https://github.com/NEXA-New-Language. It is the front door to the ecosystem: what NEXA is, every project, and where to download everything.
-- `.github/workflows/ecosystem-release.yml` — the centralized build. Run it manually from the Actions tab with a version (e.g. `1.1.0`) and it publishes one `ecosystem-v<version>` release here containing the nexa compiler for all four targets (taken from the nexa repo's own release, not rebuilt) plus Linux builds of NEXA Studio and Ncode.
+- `.github/workflows/ecosystem-release.yml` — the centralized build. Run it manually from the Actions tab with a version (e.g. `1.6.0`) and it publishes one `ecosystem-v<version>` release here containing the nexa compiler for all five targets (taken from the nexa repo's own release, not rebuilt) plus Linux builds of NEXA Studio and Ncode.
 
 Releases live at https://github.com/NEXA-New-Language/.github/releases.
 
