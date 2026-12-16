@@ -12,7 +12,7 @@ NEXA is a small, fast native language with a declarative UI. No type annotations
 | [nexa-demo](https://github.com/NEXA-New-Language/nexa-demo) | Eight programs that prove what NEXA can do, with measured benchmarks |
 | [NEXA-org](https://github.com/NEXA-New-Language/NEXA-org) | Documentation — language spec, targets, benchmarks, UI |
 | [NEXA-Grammar.doc](https://github.com/NEXA-New-Language/NEXA-Grammar.doc) | The grammar, taught step by step |
-| [Website](https://nexa-new-language.github.io/NEXA-New-Language/) | The official site |
+| [Website](https://nexa-new-language.github.io/) | The official site |
 
 ## Downloads
 
