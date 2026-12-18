@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in NEXA does not work as expected
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: program
+    attributes:
+      label: Minimal program
+      description: The smallest .nexa program that reproduces the problem
+      render: nexa
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Output, error message, or crash
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: NEXA version and OS
+      placeholder: "nexa 1.6.0, x86_64 Linux"
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/NEXA-New-Language/nexa/discussions
+    about: Ask questions, share what you built, or discuss ideas here.
+  - name: Official site
+    url: https://nexa-new-language.github.io/
+    about: Documentation, downloads, and the playground.

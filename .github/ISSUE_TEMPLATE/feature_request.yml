@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest something NEXA should be able to do
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The real program or situation where you got stuck
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like NEXA to do?
+      description: Example code helps a lot. NEXA keeps its grammar small, so the simpler the proposal, the better.
+      render: nexa
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+      description: How do you do it today, if at all?
