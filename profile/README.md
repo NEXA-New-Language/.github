@@ -7,6 +7,7 @@ NEXA is a small, fast native language with a declarative UI. No type annotations
 | Project | What it is |
 | ------- | ---------- |
 | [nexa](https://github.com/NEXA-New-Language/nexa) | The compiler — v1.7.0, five native targets |
+| [nexa-index](https://github.com/NEXA-New-Language/nexa-index) | 10 official pure-NEXA packages (math, strings, arrays, random, easing, vec, color, date, noise, collections) — `nexa add arrays` |
 | [NEXA Studio](https://github.com/NEXA-New-Language/NEXA-Studio) | The IDE — editor, check, run, terminal, Ollama copilot |
 | [Ncode](https://github.com/NEXA-New-Language/Ncode) | AI translator between NEXA and other languages (local Ollama, code never leaves your machine) |
 | [nexa-demo](https://github.com/NEXA-New-Language/nexa-demo) | Eight programs that prove what NEXA can do, with measured benchmarks |
