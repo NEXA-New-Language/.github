@@ -3,9 +3,9 @@
 # Trigger: run manually from the Actions tab (workflow_dispatch) with a
 # version, e.g. `1.1.0`. It publishes one release, `ecosystem-v<version>`,
 # in THIS repo containing:
-#   - the nexa compiler for all four targets (taken from the nexa repo's
+#   - the nexa compiler for all five targets (taken from the nexa repo's
 #     own v<version> release — NOT rebuilt here; that release workflow
-#     already builds and tests all four targets)
+#     already builds and tests all five targets)
 #   - Ncode (Tauri translator app, Linux .deb / .rpm / AppImage, built here)
 #   - NEXA Studio (Tauri IDE, Linux .deb / .rpm / AppImage, built here)
 #
@@ -56,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view "v${VERSION}" --repo NEXA-New-Language/nexa > /dev/null 2>&1; then
-            echo "::error::No nexa release v${VERSION} exists yet. Publish the nexa v${VERSION} release first (its own release workflow builds all four targets), then run this workflow again."
+            echo "::error::No nexa release v${VERSION} exists yet. Publish the nexa v${VERSION} release first (its own release workflow builds all five targets), then run this workflow again."
             exit 1
           fi
 
@@ -223,13 +223,14 @@ jobs:
             One release for the whole NEXA ecosystem — the compiler, the IDE, and the translator, for version ${{ env.VERSION }}.
 
             ## Inside
-            - **nexa ${{ env.VERSION }}** — the compiler for all four targets: x86-64 Linux, ARM Linux, Windows x86-64, Intel Mac (from the [nexa release](https://github.com/NEXA-New-Language/nexa/releases/tag/v${{ env.VERSION }})).
-            - **NEXA Studio** — the IDE for NEXA (Linux .deb / .rpm / AppImage).
-            - **Ncode** — the AI translator between NEXA and other languages (Linux .deb / .rpm / AppImage).
+            - **nexa ${{ env.VERSION }}** — the compiler for all five targets: x86-64 Linux, ARM Linux, Windows x86-64, Intel Mac, Apple Silicon Mac (from the [nexa release](https://github.com/NEXA-New-Language/nexa/releases/tag/v${{ env.VERSION }})).
+            - **NEXA Studio 0.2.0** — the IDE for NEXA, with the v1.7 compiler embedded (Linux .deb / .rpm / AppImage).
+            - **Ncode 0.1.0** — the AI translator between NEXA and other languages (Linux .deb / .rpm / AppImage).
 
             ## Also in the ecosystem
             - [nexa-demo](https://github.com/NEXA-New-Language/nexa-demo) — seven programs that prove what NEXA can do.
             - [Documentation](https://github.com/NEXA-New-Language/NEXA-org) and [grammar](https://github.com/NEXA-New-Language/NEXA-Grammar.doc).
-            - [Official website](https://nexa-new-language.github.io/NEXA-New-Language/).
+            - [Official website](https://nexa-new-language.github.io/).
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: release-files/*
