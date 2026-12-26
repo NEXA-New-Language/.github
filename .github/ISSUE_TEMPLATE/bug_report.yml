@@ -28,6 +28,6 @@ body:
     id: version
     attributes:
       label: NEXA version and OS
-      placeholder: "nexa 1.6.0, x86_64 Linux"
+      placeholder: "ilico 2.0.0, x86_64 Linux"
     validations:
       required: true

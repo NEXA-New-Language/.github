@@ -6,8 +6,8 @@ NEXA is a small, fast native language with a declarative UI. No type annotations
 
 | Project | What it is |
 | ------- | ---------- |
-| [nexa](https://github.com/NEXA-New-Language/nexa) | The compiler — v1.9.1, five native targets |
-| [nexa-packages](https://github.com/NEXA-New-Language/nexa-packages) | 18 official pure-NEXA packages in one monorepo (math, strings, arrays, random, easing, vec, color, date, noise, collections, format, csv, config, stats, geometry, pathfind, units, validate), installed via the curated [index](https://github.com/NEXA-New-Language/nexa-index) — `nexa add arrays` |
+| [nexa](https://github.com/NEXA-New-Language/nexa) | The compiler — v2.0.0, five native targets; the command is `ilico` |
+| [nexa-packages](https://github.com/NEXA-New-Language/nexa-packages) | 18 official pure-NEXA packages in one monorepo (math, strings, arrays, random, easing, vec, color, date, noise, collections, format, csv, config, stats, geometry, pathfind, units, validate), installed via the curated [index](https://github.com/NEXA-New-Language/nexa-index) — `ilico add arrays` |
 | [NEXA Studio](https://github.com/NEXA-New-Language/NEXA-Studio) | The IDE — editor, check, run, terminal, Ollama copilot |
 | [Ncode](https://github.com/NEXA-New-Language/Ncode) | AI translator between NEXA and other languages (local Ollama, code never leaves your machine) |
 | [nexa-demo](https://github.com/NEXA-New-Language/nexa-demo) | Eight programs that prove what NEXA can do, with measured benchmarks |
@@ -23,13 +23,15 @@ Per-project releases: [nexa](https://github.com/NEXA-New-Language/nexa/releases)
 
 ## Quick start
 
-Download the compiler for your platform from the [ecosystem release](https://github.com/NEXA-New-Language/.github/releases) (or the [nexa release](https://github.com/NEXA-New-Language/nexa/releases/tag/v1.9.1)), then:
+Download the compiler for your platform from the [ecosystem release](https://github.com/NEXA-New-Language/.github/releases) (or the [ilico release](https://github.com/NEXA-New-Language/nexa/releases/tag/v2.0.0)), then:
 
 ```sh
-nexa new hello
+ilico new hello
 cd hello
-nexa run
+ilico run
 ```
+
+> v2.0.0 renames the command: `nexa` is now `ilico`, and `nexa.toml` / `nexa.lock` are now `ilico.toml` / `ilico.lock` — rename those files; the old names are not read. The language is still NEXA and source files are still `.nexa`.
 
 ```nexa
 let name = "NEXA"
