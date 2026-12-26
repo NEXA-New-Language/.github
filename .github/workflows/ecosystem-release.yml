@@ -1,9 +1,9 @@
 # NEXA Ecosystem release: one place for every NEXA binary.
 #
 # Trigger: run manually from the Actions tab (workflow_dispatch) with a
-# version, e.g. `1.1.0`. It publishes one release, `ecosystem-v<version>`,
+# version, e.g. `2.0.0`. It publishes one release, `ecosystem-v<version>`,
 # in THIS repo containing:
-#   - the nexa compiler for all five targets (taken from the nexa repo's
+#   - the ilico compiler for all five targets (taken from the nexa repo's
 #     own v<version> release — NOT rebuilt here; that release workflow
 #     already builds and tests all five targets)
 #   - Ncode (Tauri translator app, Linux .deb / .rpm / AppImage, built here)
@@ -12,7 +12,7 @@
 # v1 limits (deliberate):
 #   - Linux builds only for Ncode and NEXA Studio. Windows/macOS bundles
 #     for the two Tauri apps are a future step.
-#   - The nexa release for the same version must already exist; the
+#   - The ilico release for the same version must already exist; the
 #     workflow fails clearly if it does not.
 #
 # AppImage note: the Studio screenshots workflow runs `npm run tauri build`
@@ -26,9 +26,9 @@
 # relative to the longest common parent of the listed paths, so the
 # combined .deb/.rpm artifact downloads into dist/deb/ and dist/rpm/
 # (not dist/ itself) — the rename globs in the release job must point
-# there. Single-path artifacts (AppImage, nexa assets) land at dist/
-# directly. The nexa copy glob must be version-pinned
-# (dist/nexa-<version>-*), or it also catches the Studio AppImage
+# there. Single-path artifacts (AppImage, ilico assets) land at dist/
+# directly. The ilico copy glob must be version-pinned
+# (dist/ilico-<version>-*), or it also catches the Studio AppImage
 # (dist/nexa-studio_*.AppImage) and publishes it twice.
 name: Ecosystem Release
 
@@ -36,7 +36,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to release (e.g. 1.1.0)"
+        description: "Version to release (e.g. 2.0.0)"
         required: true
         type: string
 
@@ -47,32 +47,37 @@ env:
   VERSION: ${{ inputs.version }}
 
 jobs:
-  nexa-assets:
-    name: Collect nexa compiler assets
+  ilico-assets:
+    name: Collect ilico compiler assets
     runs-on: ubuntu-latest
     steps:
-      - name: Check the nexa release exists
+      - name: Check the ilico release exists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view "v${VERSION}" --repo NEXA-New-Language/nexa > /dev/null 2>&1; then
-            echo "::error::No nexa release v${VERSION} exists yet. Publish the nexa v${VERSION} release first (its own release workflow builds all five targets), then run this workflow again."
+            echo "::error::No ilico release v${VERSION} exists yet. Publish the ilico v${VERSION} release (nexa repo) first (its own release workflow builds all five targets), then run this workflow again."
             exit 1
           fi
 
-      - name: Download the nexa release assets
+      - name: Download the ilico release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p dist/nexa
-          gh release download "v${VERSION}" --repo NEXA-New-Language/nexa --pattern "nexa-${VERSION}-*" --dir dist/nexa
-          ls -la dist/nexa
+          mkdir -p dist/ilico
+          gh release download "v${VERSION}" --repo NEXA-New-Language/nexa --pattern "ilico-${VERSION}-*" --dir dist/ilico
+          ls -la dist/ilico
 
-      - name: Upload nexa assets
+      - name: Download the ilico SBOM (best-effort)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "v${VERSION}" --repo NEXA-New-Language/nexa --pattern "ilico-sbom.spdx.json" --dir dist/ilico
+      - name: Upload ilico assets
         uses: actions/upload-artifact@v4
         with:
-          name: nexa-assets
-          path: dist/nexa/*
+          name: ilico-assets
+          path: dist/ilico/*
           if-no-files-found: error
 
   build-ncode:
@@ -179,7 +184,7 @@ jobs:
 
   release:
     name: Publish ecosystem release
-    needs: [nexa-assets, build-ncode, build-studio]
+    needs: [ilico-assets, build-ncode, build-studio]
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts
@@ -191,9 +196,10 @@ jobs:
       - name: Assemble the release files
         run: |
           mkdir -p release-files
-          # nexa compiler assets (already named nexa-<version>-<os>.*,
-          # each with its own .sha256 from the nexa release).
-          cp dist/nexa-${VERSION}-* release-files/
+          # ilico compiler assets (already named ilico-<version>-<os>.*,
+          # each with its own .sha256 from the ilico release).
+          cp dist/ilico-${VERSION}-* release-files/
+          if [ -e dist/ilico-sbom.spdx.json ]; then cp dist/ilico-sbom.spdx.json release-files/; fi
           # Ncode / NEXA Studio Linux bundles, renamed to carry the
           # ecosystem version so the files are self-describing.
           rename_bundle() {
@@ -223,8 +229,9 @@ jobs:
             One release for the whole NEXA ecosystem — the compiler, the IDE, and the translator, for version ${{ env.VERSION }}.
 
             ## Inside
-            - **nexa ${{ env.VERSION }}** — the compiler for all five targets: x86-64 Linux, ARM Linux, Windows x86-64, Intel Mac, Apple Silicon Mac (from the [nexa release](https://github.com/NEXA-New-Language/nexa/releases/tag/v${{ env.VERSION }})).
-            - **NEXA Studio 0.2.0** — the IDE for NEXA, with the v1.7 compiler embedded (Linux .deb / .rpm / AppImage).
+            - **ilico ${{ env.VERSION }}** — the NEXA compiler for all five targets: x86-64 Linux, ARM Linux, Windows x86-64, Intel Mac, Apple Silicon Mac (from the [ilico release](https://github.com/NEXA-New-Language/nexa/releases/tag/v${{ env.VERSION }})).
+            - From v2.0.0, the command is `ilico` and the project files are `ilico.toml` / `ilico.lock`; the language remains NEXA and source files keep the `.nexa` extension.
+            - **NEXA Studio 0.2.0** — the IDE for NEXA, with the compiler embedded (Linux .deb / .rpm / AppImage).
             - **Ncode 0.1.0** — the AI translator between NEXA and other languages (Linux .deb / .rpm / AppImage).
 
             ## Also in the ecosystem
